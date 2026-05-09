@@ -1,0 +1,28 @@
+# Translation of Plugins - Disable XML-RPC Pingback - Stable (latest release) in English (UK)
+# This file is distributed under the same license as the Plugins - Disable XML-RPC Pingback - Stable (latest release) package.
+msgid ""
+msgstr ""
+"PO-Revision-Date: 2020-06-12 15:00:46+0000\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"X-Generator: GlotPress/4.0.0-alpha.1\n"
+"Language: en_GB\n"
+"Project-Id-Version: Plugins - Disable XML-RPC Pingback - Stable (latest release)\n"
+
+#. Author URI of the plugin
+msgid "http://www.samuelaguilera.com"
+msgstr "http://www.samuelaguilera.com"
+
+#. Author of the plugin
+msgid "Samuel Aguilera"
+msgstr "Samuel Aguilera"
+
+#. Description of the plugin
+msgid "Stops abuse of your site's Pingback method from XML-RPC by simply removing it. While you can use the rest of XML-RPC methods."
+msgstr "Stops abuse of your site's Pingback method from XML-RPC by simply removing it. While you can use the rest of XML-RPC methods."
+
+#. Plugin Name of the plugin
+msgid "Disable XML-RPC Pingback"
+msgstr "Disable XML-RPC Pingback"

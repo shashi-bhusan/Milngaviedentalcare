@@ -1,0 +1,38 @@
+# Local env / secrets
+.env
+.credentials
+.DS_Store
+
+# Database dumps (production data - contains real customer info)
+database/*.sql
+database/*.sql.gz
+database/init/
+!database/00-init.sql.example
+backups/
+
+# WordPress runtime
+wordpress/wp-content/uploads/
+wordpress/wp-content/upgrade/
+wordpress/wp-content/upgrade-temp-backup/
+wordpress/wp-content/cache/
+wordpress/wp-content/ai1wm-backups/
+wordpress/wp-content/wflogs/
+wordpress/wp-content/debug.log
+wordpress/wp-content/*.log
+wordpress/wp-snapshots/
+wordpress/*.log
+wordpress/error_log
+
+# Production wp-config (do not commit production credentials)
+wordpress/wp-config.php
+wordpress/wp-config.php.production-backup
+
+# IDE
+.idea/
+.vscode/
+
+# Scripts with hardcoded credentials (one-shot setup scripts)
+scripts/_remote_*
+
+# Staging snapshot files contain DB credentials - keep local only
+staging-snapshot/

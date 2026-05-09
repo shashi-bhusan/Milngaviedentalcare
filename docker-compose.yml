@@ -1,0 +1,77 @@
+services:
+  db:
+    image: mariadb:10.11
+    container_name: mdc_db
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:-rootpw}
+      MYSQL_DATABASE: ${DB_NAME:-milngavie_local}
+      MYSQL_USER: ${DB_USER:-wp_user}
+      MYSQL_PASSWORD: ${DB_PASSWORD:-wp_pass}
+    volumes:
+      - db_data:/var/lib/mysql
+      - ./database/init:/docker-entrypoint-initdb.d:ro
+    ports:
+      - "127.0.0.1:3307:3306"
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  wordpress:
+    image: wordpress:6.7.5-php8.2-apache
+    container_name: mdc_wp
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      WORDPRESS_DB_HOST: db:3306
+      WORDPRESS_DB_NAME: ${DB_NAME:-milngavie_local}
+      WORDPRESS_DB_USER: ${DB_USER:-wp_user}
+      WORDPRESS_DB_PASSWORD: ${DB_PASSWORD:-wp_pass}
+      WORDPRESS_TABLE_PREFIX: wp_
+      WORDPRESS_DEBUG: 1
+      WORDPRESS_CONFIG_EXTRA: |
+        define('WP_HOME',    getenv('WP_HOME')    ?: 'http://localhost:8080');
+        define('WP_SITEURL', getenv('WP_SITEURL') ?: 'http://localhost:8080');
+        define('FS_METHOD', 'direct');
+        define('DISABLE_WP_CRON', false);
+        define('AUTOMATIC_UPDATER_DISABLED', true);
+    volumes:
+      - ./wordpress:/var/www/html
+    ports:
+      - "8080:80"
+
+  phpmyadmin:
+    image: phpmyadmin:5.2
+    container_name: mdc_pma
+    restart: unless-stopped
+    depends_on:
+      - db
+    environment:
+      PMA_HOST: db
+      PMA_PORT: 3306
+      PMA_USER: ${DB_USER:-wp_user}
+      PMA_PASSWORD: ${DB_PASSWORD:-wp_pass}
+      UPLOAD_LIMIT: 256M
+    ports:
+      - "8081:80"
+
+  wpcli:
+    image: wordpress:cli-php8.2
+    container_name: mdc_wpcli
+    user: "33:33"
+    depends_on:
+      db:
+        condition: service_healthy
+    volumes:
+      - ./wordpress:/var/www/html
+    working_dir: /var/www/html
+    entrypoint: ["wp"]
+    command: ["--info"]
+    profiles: ["cli"]
+
+volumes:
+  db_data:
